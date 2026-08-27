@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdulrahman Bassout | Portfolio</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=7.0">
+</head>
+<body>
+
+    <div class="bio-card">
+        <!-- Profile Picture Container -->
+        <div class="avatar-container">
+            <img src="profile.jpg" alt="Abdulrahman Bassout" class="profile-avatar">
+        </div>
+
+        <!-- Name & Subtitle -->
+        <div class="username">ABDULRAHMAN BASSOUT</div>
+        <h1 class="title">Abdulrahman Bassout</h1>
+        <p class="subtitle">Informatics Engineering Student | Software Developer</p>
+
+        <!-- About Me Section -->
+        <div class="info-box">
+            <p>Passionate about software development, automation, web applications, embedded systems, and circuit simulations.</p>
+        </div>
+
+        <div class="links-container">
+            
+            <!-- 1. قسم المشاريع -->
+            <div class="section-block">
+                <a href="javascript:void(0);" class="link-btn btn-purple" id="toggleProjects">
+                    <span class="btn-text">My Projects</span>
+                    <span class="btn-icon"><i class="fa-solid fa-briefcase"></i></span>
+                </a>
+
+                <!-- حاوية عرض المشاريع المنسدلة -->
+                <div id="projectsContent" class="projects-dropdown" style="display: none;">
+                    <div class="project-item">
+                        <i class="fa-solid fa-utensils"></i>
+                        <div>
+                            <strong>Recipe Management App</strong>
+                            <p>Python data structures & algorithms implementation</p>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <i class="fa-solid fa-fan"></i>
+                        <div>
+                            <strong>Temperature & DC Motor Control</strong>
+                            <p>Proteus circuit simulation with Arduino</p>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <i class="fa-brands fa-java"></i>
+                        <div>
+                            <strong>Java Desktop Applications</strong>
+                            <p>Swing GUI, OOP principles & Exception Handling</p>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <i class="fa-solid fa-code"></i>
+                        <div>
+                            <strong>Web Development Projects</strong>
+                            <p>Frontend & Backend integration (HTML, CSS, JS, PHP)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. قسم التواصل (Contact Me) -->
+            <div class="section-block">
+                <a href="javascript:void(0);" class="link-btn btn-purple" id="toggleContact">
+                    <span class="btn-text">Contact Me</span>
+                    <span class="btn-icon"><i class="fa-solid fa-address-book"></i></span>
+                </a>
+
+                <!-- الحاوية المجمعة لوسائل التواصل + نموذج التواصل -->
+                <div id="contactContent" class="contact-dropdown-wrapper" style="display: none;">
+                    
+                    <!-- أزرار وسائل التواصل -->
+                    <div class="social-links">
+                        <a href="https://wa.me/963960048488" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp">
+                            <span>WhatsApp</span>
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://t.me/Aboudadeeb7" target="_blank" rel="noopener noreferrer" class="social-btn telegram">
+                            <span>Telegram</span>
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="https://www.instagram.com/abdulrahman_it_7" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+                            <span>Instagram</span>
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61586474605411" target="_blank" rel="noopener noreferrer" class="social-btn facebook">
+                            <span>Facebook</span>
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/abdulrahman-bassout-b1026b318" target="_blank" rel="noopener noreferrer" class="social-btn linkedin">
+                            <span>LinkedIn</span>
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com/aboudadeeb7" target="_blank" rel="noopener noreferrer" class="social-btn github">
+                            <span>GitHub</span>
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+
+                    <!-- نموذج إرسال الرسالة -->
+                    <div class="contact-form">
+                        <h3>Get In Touch</h3>
+                        <form id="contactForm" action="send_email.php" method="POST">
+                            <input type="text" name="name" placeholder="Full Name" required>
+                            <input type="email" name="email" placeholder="Email Address" required>
+                            <textarea name="message" rows="3" placeholder="Your Message..." required></textarea>
+                            <button type="submit" id="submitBtn">Send Message</button>
+                        </form>
+                        <div id="formResponse" style="margin-top: 15px; font-weight: bold; display: none;"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3. زر التعليقات -->
+            <div class="section-block">
+                <a href="#reviews" class="link-btn btn-purple" id="scrollToReviews">
+                    <span class="btn-text">Reviews</span>
+                    <span class="btn-icon"><i class="fa-solid fa-comments"></i></span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Toggle Projects Section
+        document.getElementById('toggleProjects').addEventListener('click', function(e) {
+            e.preventDefault();
+            var content = document.getElementById('projectsContent');
+            content.style.display = (content.style.display === 'none' || content.style.display === '') ? 'flex' : 'none';
+        });
+
+        // Toggle Contact Section
+        document.getElementById('toggleContact').addEventListener('click', function(e) {
+            e.preventDefault();
+            var content = document.getElementById('contactContent');
+            content.style.display = (content.style.display === 'none' || content.style.display === '') ? 'flex' : 'none';
+        });
+
+        // Smooth Scroll to Reviews Form
+        document.getElementById('scrollToReviews').addEventListener('click', function(e) {
+            e.preventDefault();
+            var contactSection = document.getElementById('contactContent');
+            
+            contactSection.style.display = 'flex';
+            document.querySelector('.contact-form').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // AJAX Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var form = this;
+            var responseDiv = document.getElementById('formResponse');
+            var submitBtn = document.getElementById('submitBtn');
+            var formData = new FormData(form);
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Sending...';
+
+            fetch('send_email.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                responseDiv.style.display = 'block';
+                if (data.trim() === 'success') {
+                    responseDiv.style.color = '#10b981';
+                    responseDiv.innerText = 'Your message has been sent successfully!';
+                    form.reset();
+                } else {
+                    responseDiv.style.color = '#ef4444';
+                    responseDiv.innerText = 'Failed to send message. Please try again.';
+                }
+            })
+            .catch(error => {
+                responseDiv.style.color = '#ef4444';
+                responseDiv.style.display = 'block';
+                responseDiv.innerText = 'An error occurred. Please try again later.';
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Send Message';
+            });
+        });
+    </script>
+</body>
+</html>
